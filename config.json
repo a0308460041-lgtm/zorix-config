@@ -1,0 +1,27 @@
+{
+  "ban_and_access": {
+    "banned_users": [],
+    "closed_ids": [],
+    "reopened_ids": [],
+    "blocked_versions": []
+  },
+  "emergency_maintenance": {
+    "enabled": false,
+    "message": "App is currently under maintenance. Please check back shortly."
+  },
+  "ads_and_monetization": {
+    "ads_enabled": true,
+    "monetization_enabled": true,
+    "fast_monetized_channels": []
+  },
+  "feature_switches": {
+    "short_clips": true,
+    "ai_tools": true,
+    "new_uploads": true
+  },
+  "instant_alerts": {
+    "active": false,
+    "title": "",
+    "text": ""
+  }
+}
