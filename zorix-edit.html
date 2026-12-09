@@ -1,0 +1,27 @@
+<script>
+(function () {
+  const CONFIG_URL = "https://raw.githubusercontent.com/a0308460041-lgtm/zorix-config/main/config.json";
+
+  async function syncZorixRemoteConfig() {
+    try {
+      const res = await fetch(CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      window.ZORIX_REMOTE_CONFIG = cfg;
+
+      if (cfg.emergency_maintenance && cfg.emergency_maintenance.enabled) {
+        alert(cfg.emergency_maintenance.message || "App is under maintenance.");
+      }
+
+      if (cfg.instant_alerts && cfg.instant_alerts.active) {
+        alert((cfg.instant_alerts.title ? cfg.instant_alerts.title + ": " : "") + (cfg.instant_alerts.text || ""));
+      }
+    } catch (err) {
+      console.log("Zorix sync skipped:", err);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", syncZorixRemoteConfig);
+  syncZorixRemoteConfig();
+})();
+</script>
