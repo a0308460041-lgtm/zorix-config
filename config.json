@@ -6,7 +6,7 @@
     "blocked_versions": []
   },
   "emergency_maintenance": {
-    "enabled":true ,
+    "enabled":false ,
     "message": "App is currently under maintenance. Please check back shortly."
   },
   "ads_and_monetization": {
